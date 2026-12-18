@@ -3,350 +3,628 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b62">
-<meta name="description" content="LearnAfrica CI, plateforme éducative pour apprendre du primaire à la Terminale.">
-<title>LearnAfrica CI - Éducation pour tous</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<meta name="description" content="LearnAfrica CI : apprendre, comprendre et réussir.">
+<title>LearnAfrica CI 2.1</title>
+
 <style>
+:root{
+ --navy:#172554;
+ --blue:#2563eb;
+ --cyan:#06b6d4;
+ --purple:#7c3aed;
+ --bg:#f3f6fc;
+ --white:#fff;
+ --text:#172033;
+ --muted:#64748b;
+ --green:#16a34a;
+ --red:#dc2626;
+ --radius:18px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#1c2940}
-header{background:#102b62;color:white;padding:22px 17px}
-header h1{margin:0;font-size:26px}
-header p{color:#d5e2ff}
-nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
-button,select,input{font:inherit}
-nav button{white-space:nowrap;border:0;padding:11px 14px;border-radius:9px;background:#edf2ff;color:#102b62;font-weight:bold}
-main{max-width:950px;margin:auto;padding:16px}
-.hero{padding:26px 20px;background:linear-gradient(120deg,#102b62,#2670d8);color:white;border-radius:17px}
-.hero h2{font-size:28px}
-.hero p{line-height:1.6}
-.btn{border:0;background:#1764d1;color:white;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
-.btn2{border:0;background:#e7efff;color:#16468f;padding:11px 14px;border-radius:9px;cursor:pointer}
-section{margin:26px 0;scroll-margin-top:80px}
-h2{color:#102b62}
-h3{color:#16468f}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:white;padding:16px;border-radius:13px;box-shadow:0 3px 12px #162b5010}
-.card p{line-height:1.5;font-size:14px}
-label{display:block;font-weight:bold;margin:12px 0 5px}
-input,select{width:100%;padding:13px;border:1px solid #cad5e7;border-radius:9px;background:white}
-.lesson{background:white;border-radius:12px;padding:16px;margin:12px 0;border-left:4px solid #2670d8}
-.lesson p{line-height:1.65}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ background:linear-gradient(120deg,#172554,#2563eb,#7c3aed);
+ color:white;
+ padding:22px 5%;
+}
+.top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:900}
+.logo span{color:#67e8f9}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav button{
+ border:1px solid #ffffff55;
+ color:white;
+ background:#ffffff18;
+ border-radius:30px;
+ padding:10px 15px;
+ cursor:pointer;
+}
+nav button.active,nav button:hover{background:white;color:#172554}
+.hero{padding:35px 0 20px;max-width:750px}
+.hero h1{font-size:clamp(28px,6vw,44px);margin:0 0 12px}
+.hero p{line-height:1.6;color:#e0e7ff}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}
+.page{display:none}
+.page.active{display:block}
+.section-title{font-size:23px;margin:10px 0}
+.muted{color:var(--muted);line-height:1.6}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;
+ border-radius:var(--radius);
+ padding:19px;
+ box-shadow:0 5px 22px #1725540c;
+ border:1px solid #e8edf5;
+}
+.card h3{margin:8px 0}
+.card p{color:var(--muted);line-height:1.5}
+.icon{font-size:30px}
+button,.btn{
+ font-size:14px;
+ font-weight:700;
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
+ cursor:pointer;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf1ff;color:#1d4ed8}
+.dark{background:var(--navy);color:white}
+.green{background:#dcfce7;color:#166534}
+button:disabled{opacity:.5;cursor:not-allowed}
+select,input{
+ width:100%;
+ padding:13px;
+ border:1px solid #d8e0ee;
+ border-radius:12px;
+ background:white;
+ font-size:15px;
+ margin:7px 0 14px;
+}
+label{font-weight:700;font-size:14px}
+.filters{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+ background:white;
+ border-radius:var(--radius);
+ padding:17px;
+ margin:18px 0;
+}
+.lesson-card{display:flex;flex-direction:column;gap:10px}
+.lesson-card button{margin-top:auto}
+.tag{
+ display:inline-block;
+ background:#eff6ff;
+ color:#1d4ed8;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+#lessonContent{
+ margin-top:20px;
+ background:white;
+ border-radius:var(--radius);
+ padding:22px;
+ border:1px solid #e2e8f0;
+ line-height:1.7;
+}
+.example{
+ background:#eff6ff;
+ border-left:4px solid var(--blue);
+ padding:14px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.exercise{
+ background:#f8fafc;
+ padding:16px;
+ border-radius:14px;
+ margin-top:18px;
+}
+.feedback{font-weight:bold;margin-top:12px}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.quiz-question{
+ font-size:19px;
+ font-weight:bold;
+ line-height:1.5;
+ margin:20px 0;
+}
+.answer{
+ display:block;
+ width:100%;
+ text-align:left;
+ background:#f1f5f9;
+ margin:9px 0;
+ color:var(--text);
+}
+.answer:hover{background:#dbeafe}
+.timer{
+ font-size:24px;
+ font-weight:900;
+ color:var(--purple);
+}
+.progress{
+ height:9px;
+ background:#e2e8f0;
+ border-radius:20px;
+ overflow:hidden;
+ margin:14px 0;
+}
+.progress div{height:100%;background:var(--cyan);width:0}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#172554;
+ color:#cbd5e1;
+}
+.small{font-size:13px;color:var(--muted)}
 .hidden{display:none!important}
-.video{background:#102b62;color:white;border-radius:13px;padding:20px}
-.video a{color:#c7e1ff}
-#answers button{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid #d3dced;background:#edf2ff;border-radius:9px}
-#answers button:disabled{opacity:.7}
-footer{text-align:center;padding:25px;background:#102b62;color:white;margin-top:30px}
-.small{font-size:13px;color:#68768e}
+@media(max-width:500px){
+ header{padding:18px 16px}
+ nav button{padding:9px 11px;font-size:12px}
+ main{padding:18px 12px 45px}
+ .card{padding:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>📚 LearnAfrica CI</h1>
-<p>Apprendre. Progresser. Réussir.</p>
-</header>
+ <div class="top">
+  <div class="logo">LearnAfrica <span>CI</span></div>
+  <div>📚 Apprendre autrement</div>
+ </div>
 
-<nav>
-<button onclick="go('accueil')">Accueil</button>
-<button onclick="go('academie')">Académie</button>
-<button onclick="go('videos')">Vidéothèque</button>
-<button onclick="go('quiz')">Quiz</button>
-<button onclick="go('apropos')">À propos</button>
-</nav>
+ <div class="hero">
+  <h1>Le savoir ouvre toutes les portes.</h1>
+  <p>Découvre tes cours, entraîne-toi avec des exercices et teste tes connaissances avec LearnAfrica CI.</p>
+ </div>
+
+ <nav>
+  <button class="active" data-page="home">Accueil</button>
+  <button data-page="academy">Académie</button>
+  <button data-page="videos">Vidéothèque</button>
+  <button data-page="quiz">Quiz</button>
+  <button data-page="about">À propos</button>
+ </nav>
+</header>
 
 <main>
 
-<section id="accueil">
-<div class="hero">
-<h2>Bienvenue sur LearnAfrica CI !</h2>
-<p>La plateforme qui accompagne les élèves africains du primaire à la Terminale.</p>
-<button class="btn" onclick="go('academie')">Découvrir les cours</button>
-</div>
+<section id="home" class="page active">
+ <h2 class="section-title">Bienvenue sur LearnAfrica CI</h2>
+ <p class="muted">Une plateforme pour apprendre à ton rythme, du CP1 au CM2.</p>
 
-<h2>Notre académie</h2>
-<div class="grid">
-<div class="card">📘<h3>Primaire</h3><p>Du CP au CM2</p></div>
-<div class="card">📗<h3>Collège</h3><p>De la 6e à la 3e</p></div>
-<div class="card">📕<h3>Lycée</h3><p>De la Seconde à la Terminale</p></div>
-<div class="card">🎥<h3>Vidéothèque</h3><p>Apprendre en vidéo</p></div>
-</div>
+ <div class="grid">
+  <div class="card">
+   <div class="icon">📖</div>
+   <h3>Bibliothèque de cours</h3>
+   <p>Retrouve des leçons organisées par classe et par discipline.</p>
+   <button class="primary" onclick="showPage('academy')">Découvrir les cours</button>
+  </div>
+
+  <div class="card">
+   <div class="icon">✍️</div>
+   <h3>Exercices corrigés</h3>
+   <p>Entraîne-toi et vérifie tes réponses immédiatement.</p>
+   <button class="secondary" onclick="showPage('academy')">M'entraîner</button>
+  </div>
+
+  <div class="card">
+   <div class="icon">🎬</div>
+   <h3>Vidéothèque</h3>
+   <p>Découvre des vidéos pédagogiques adaptées à tes cours.</p>
+   <button class="secondary" onclick="showPage('videos')">Voir les vidéos</button>
+  </div>
+
+  <div class="card">
+   <div class="icon">🏆</div>
+   <h3>Quiz et défis</h3>
+   <p>Teste tes connaissances avec un chronomètre.</p>
+   <button class="secondary" onclick="showPage('quiz')">Jouer maintenant</button>
+  </div>
+ </div>
+
+ <h2 class="section-title">Les classes disponibles</h2>
+ <div class="grid" id="classCards"></div>
 </section>
 
-<section id="academie">
-<h2>📖 Académie éducative</h2>
-<p>Choisis ton niveau et ta discipline pour découvrir les cours.</p>
+<section id="academy" class="page">
+ <h2 class="section-title">Académie pédagogique</h2>
+ <p class="muted">Choisis ta classe et ta discipline pour découvrir les leçons.</p>
 
-<label for="level">Niveau scolaire</label>
-<select id="level" onchange="showCourses()">
-<option value="">Choisir un niveau</option>
-<optgroup label="Primaire">
-<option>CP</option><option>CE1</option><option>CE2</option>
-<option>CM1</option><option>CM2</option>
-</optgroup>
-<optgroup label="Collège">
-<option>6e</option><option>5e</option><option>4e</option><option>3e</option>
-</optgroup>
-<optgroup label="Lycée">
-<option>Seconde A</option><option>Seconde C</option>
-<option>Première A</option><option>Première C</option>
-<option>Première D</option>
-<option>Terminale A</option><option>Terminale C</option><option>Terminale D</option>
-</optgroup>
-</select>
+ <div class="filters">
+  <div>
+   <label for="classSelect">Ma classe</label>
+   <select id="classSelect"></select>
+  </div>
+  <div>
+   <label for="subjectSelect">Discipline</label>
+   <select id="subjectSelect"></select>
+  </div>
+ </div>
 
-<label for="subject">Discipline</label>
-<select id="subject" onchange="showCourses()">
-<option value="">Toutes les disciplines</option>
-<option>Mathématiques</option>
-<option>Français</option>
-<option>Anglais</option>
-<option>Physique-Chimie</option>
-<option>SVT</option>
-<option>Histoire-Géographie</option>
-<option>Informatique</option>
-</select>
-
-<input id="search" placeholder="Rechercher une leçon..." oninput="showCourses()">
-
-<div id="courseResults">
-<p class="small">Choisis un niveau pour afficher les cours disponibles.</p>
-</div>
+ <div id="lessonList" class="grid"></div>
+ <div id="lessonContent" class="hidden"></div>
 </section>
 
-<section id="lessonArea" class="hidden">
-<h2 id="lessonTitle"></h2>
-<div id="lessonContent"></div>
-<button class="btn" onclick="go('quiz')">Faire un quiz</button>
+<section id="videos" class="page">
+ <h2 class="section-title">Vidéothèque pédagogique</h2>
+ <p class="muted">Recherche des vidéos pour approfondir tes cours.</p>
+
+ <div class="card">
+  <label for="videoClass">Classe</label>
+  <select id="videoClass"></select>
+
+  <label for="videoSubject">Discipline</label>
+  <select id="videoSubject"></select>
+
+  <button class="primary" onclick="searchVideos()">Rechercher des vidéos</button>
+  <p class="small">La recherche ouvre les résultats YouTube. Les vidéos ne sont pas encore sélectionnées ou vérifiées individuellement par LearnAfrica CI.</p>
+ </div>
+
+ <div id="videoResults" class="card hidden" style="margin-top:18px"></div>
 </section>
 
-<section id="videos">
-<h2>🎥 Vidéothèque éducative</h2>
-<p>Retrouve des vidéos explicatives pour approfondir tes connaissances.</p>
-<div class="video">
-<h3>Apprendre avec des vidéos</h3>
-<p>Choisis une discipline pour rechercher des explications vidéo.</p>
-<label for="videoSubject">Discipline</label>
-<select id="videoSubject">
-<option>Mathématiques</option>
-<option>Français</option>
-<option>Anglais</option>
-<option>Physique-Chimie</option>
-<option>SVT</option>
-<option>Histoire-Géographie</option>
-</select>
-<label for="videoLevel">Niveau</label>
-<select id="videoLevel">
-<option>Primaire</option>
-<option>Collège</option>
-<option>Lycée</option>
-</select>
-<button class="btn" onclick="searchVideos()">Rechercher des vidéos</button>
-<p id="videoResult"></p>
-</div>
-<p class="small">Les résultats sont recherchés sur YouTube. Les vidéos restent hébergées par leurs propriétaires.</p>
+<section id="quiz" class="page">
+ <h2 class="section-title">Espace Quiz</h2>
+ <p class="muted">Réponds aux questions avant la fin du temps imparti.</p>
+
+ <div class="card" id="quizSetup">
+  <label for="quizClass">Choisis ta classe</label>
+  <select id="quizClass"></select>
+  <button class="primary" onclick="startQuiz()">Commencer le quiz</button>
+ </div>
+
+ <div class="card hidden" id="quizArea">
+  <div class="top">
+   <span id="questionNumber">Question 1</span>
+   <span class="timer" id="timer">20 s</span>
+  </div>
+  <div class="progress"><div id="quizProgress"></div></div>
+  <div class="quiz-question" id="questionText"></div>
+  <div id="answers"></div>
+  <p id="quizFeedback" class="feedback"></p>
+  <button id="nextButton" class="primary hidden" onclick="nextQuestion()">Question suivante</button>
+ </div>
+
+ <div class="card hidden" id="quizResult">
+  <div class="icon">🏆</div>
+  <h3>Quiz terminé !</h3>
+  <h2 id="finalScore"></h2>
+  <p id="finalMessage"></p>
+  <button class="primary" onclick="restartQuiz()">Recommencer</button>
+ </div>
 </section>
 
-<section id="quiz">
-<h2>🧠 Quiz éducatifs</h2>
-<p>Teste tes connaissances avec un quiz chronométré.</p>
-<div class="card">
-<p id="progress">Question 1</p>
-<h3 id="question">Prêt à jouer ?</h3>
-<div id="answers"></div>
-<p id="feedback"></p>
-<p id="timer">⏱️ 20 secondes</p>
-<button class="btn" id="start" onclick="startQuiz()">Commencer le quiz</button>
-<button class="btn hidden" id="next" onclick="nextQuestion()">Question suivante</button>
-</div>
-</section>
-
-<section id="apropos">
-<h2>À propos de LearnAfrica CI</h2>
-<div class="card">
-<h3>Notre mission</h3>
-<p>Faciliter l'accès à l'éducation grâce aux outils numériques et aux ressources pédagogiques.</p>
-<p>Notre ambition est de proposer des ressources adaptées aux élèves africains.</p>
-</div>
+<section id="about" class="page">
+ <h2 class="section-title">À propos de LearnAfrica CI</h2>
+ <div class="card">
+  <div class="icon">🌍</div>
+  <h3>Apprendre. Comprendre. Réussir.</h3>
+  <p>LearnAfrica CI est un projet éducatif destiné à faciliter l'accès aux ressources d'apprentissage.</p>
+  <p>La plateforme commence avec le primaire et pourra progressivement accueillir le collège et le lycée.</p>
+  <p class="small">Les contenus sont des ressources de démarrage. Ils doivent être enrichis et vérifiés avec les programmes scolaires officiels de Côte d'Ivoire avant d'être considérés comme une bibliothèque complète.</p>
+ </div>
 </section>
 
 </main>
 
 <footer>
-<h3>LearnAfrica CI</h3>
-<p>Apprendre. Progresser. Réussir.</p>
-<p>© 2026 LearnAfrica CI</p>
+ <strong>LearnAfrica CI 2.1</strong>
+ <p>Une nouvelle façon d'apprendre.</p>
+ <span class="small">© 2026 LearnAfrica CI</span>
 </footer>
 
 <script>
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
+"use strict";
 
-const lessons=[
+const classes = ["CP1","CP2","CE1","CE2","CM1","CM2"];
+const subjects = [
+ "Français",
+ "Mathématiques",
+ "Éveil au milieu",
+ "Sciences et technologie",
+ "Éducation civique et morale"
+];
+
+const lessons = [
 {
-level:"CE2",subject:"Mathématiques",title:"Les additions",
-content:"L'addition permet de réunir plusieurs quantités. Exemple : 12 + 8 = 20. On additionne les unités puis les dizaines.",
-example:"15 + 23 = 38."
+ id:1,level:"CP1",subject:"Mathématiques",
+ title:"Découvrir les nombres de 1 à 10",
+ objective:"Reconnaître et compter les nombres de 1 à 10.",
+ content:"Les nombres servent à compter les objets. On peut compter les élèves, les cahiers ou les crayons.",
+ example:"Exemple : 🍎 🍎 🍎 = 3 pommes. Le nombre trois s'écrit 3.",
+ exercise:"Combien font 2 + 3 ?",
+ choices:["4","5","6"],correct:1,
+ explanation:"2 + 3 = 5."
 },
 {
-level:"CM2",subject:"Français",title:"Le sujet et le verbe",
-content:"Le sujet indique qui fait l'action. Le verbe exprime l'action ou l'état. Exemple : Le garçon joue. Le sujet est le garçon et le verbe est joue.",
-example:"Dans « Les enfants chantent », le sujet est les enfants."
+ id:2,level:"CP1",subject:"Français",
+ title:"Reconnaître les voyelles",
+ objective:"Identifier les cinq voyelles.",
+ content:"En français, les cinq voyelles sont : a, e, i, o et u. Elles sont présentes dans de nombreux mots.",
+ example:"Exemple : ami contient les voyelles a et i.",
+ exercise:"Quelle lettre est une voyelle ?",
+ choices:["b","a","t"],correct:1,
+ explanation:"La lettre a est une voyelle."
 },
 {
-level:"6e",subject:"Mathématiques",title:"Les nombres décimaux",
-content:"Un nombre décimal possède une partie entière et une partie décimale séparées par une virgule.",
-example:"Dans 12,45, 12 est la partie entière et 45 représente les centièmes."
+ id:3,level:"CP2",subject:"Mathématiques",
+ title:"Additionner des nombres",
+ objective:"Savoir effectuer une addition simple.",
+ content:"Additionner, c'est réunir des quantités pour obtenir un total.",
+ example:"Exemple : 4 + 3 = 7.",
+ exercise:"Combien font 6 + 2 ?",
+ choices:["7","8","9"],correct:1,
+ explanation:"6 + 2 = 8."
 },
 {
-level:"3e",subject:"Mathématiques",title:"Les équations du premier degré",
-content:"Une équation est une égalité qui contient une inconnue. Pour résoudre une équation, on cherche la valeur de cette inconnue.",
-example:"x + 5 = 12. Donc x = 12 - 5 = 7."
+ id:4,level:"CP2",subject:"Français",
+ title:"Construire une phrase simple",
+ objective:"Reconnaître une phrase.",
+ content:"Une phrase est un ensemble de mots qui exprime une idée. Elle commence généralement par une majuscule et se termine par un signe de ponctuation.",
+ example:"Exemple : Le garçon joue.",
+ exercise:"Quelle proposition est une phrase correcte ?",
+ choices:["mange le","Le chat dort.","dans maison"],correct:1,
+ explanation:"Le chat dort. est une phrase complète."
 },
 {
-level:"Seconde C",subject:"Mathématiques",title:"Les fonctions",
-content:"Une fonction associe à un nombre x un unique nombre appelé image. On note souvent f(x) l'image de x.",
-example:"Si f(x) = 2x + 3, alors f(4) = 2 × 4 + 3 = 11."
+ id:5,level:"CE1",subject:"Mathématiques",
+ title:"La soustraction",
+ objective:"Comprendre la soustraction.",
+ content:"Soustraire signifie enlever une quantité à une autre.",
+ example:"Exemple : 9 - 4 = 5.",
+ exercise:"Combien font 10 - 3 ?",
+ choices:["6","7","8"],correct:1,
+ explanation:"10 - 3 = 7."
 },
 {
-level:"Première C",subject:"Mathématiques",title:"Le tableau de signes",
-content:"Le tableau de signes permet d'étudier le signe d'une expression selon les valeurs de x.",
-example:"Pour x + 3, l'expression est négative si x < -3, nulle si x = -3 et positive si x > -3."
+ id:6,level:"CE1",subject:"Français",
+ title:"Le nom",
+ objective:"Identifier un nom.",
+ content:"Un nom sert à désigner une personne, un animal, un objet ou un lieu.",
+ example:"Exemples : élève, chien, table, école.",
+ exercise:"Quel mot est un nom ?",
+ choices:["courir","maison","rapidement"],correct:1,
+ explanation:"Maison est un nom qui désigne un lieu ou un bâtiment."
 },
 {
-level:"Première D",subject:"Physique-Chimie",title:"L'énergie potentielle de pesanteur",
-content:"Près de la surface terrestre, l'énergie potentielle de pesanteur dépend de la masse, de l'intensité de la pesanteur et de la hauteur choisie.",
-example:"La formule est Epp = m × g × h, avec une référence de hauteur à préciser."
+ id:7,level:"CE2",subject:"Mathématiques",
+ title:"Les tables de multiplication",
+ objective:"Comprendre la multiplication.",
+ content:"La multiplication permet d'additionner plusieurs fois le même nombre.",
+ example:"Exemple : 3 × 4 = 4 + 4 + 4 = 12.",
+ exercise:"Combien font 5 × 3 ?",
+ choices:["8","15","20"],correct:1,
+ explanation:"5 × 3 = 15."
 },
 {
-level:"Terminale C",subject:"Mathématiques",title:"Les limites",
-content:"La limite permet d'étudier le comportement d'une fonction lorsque sa variable se rapproche d'une valeur ou devient très grande.",
-example:"La fonction f(x) = 1/x tend vers 0 lorsque x tend vers +∞."
+ id:8,level:"CE2",subject:"Français",
+ title:"Le sujet et le verbe",
+ objective:"Reconnaître le sujet et le verbe.",
+ content:"Le sujet indique de qui ou de quoi on parle. Le verbe exprime généralement une action ou un état.",
+ example:"Dans « Awa chante », Awa est le sujet et chante est le verbe.",
+ exercise:"Dans « Le chien aboie », quel est le verbe ?",
+ choices:["Le chien","aboie","chien"],correct:1,
+ explanation:"Aboie est le verbe."
 },
 {
-level:"Terminale A",subject:"Français",title:"La dissertation",
-content:"La dissertation consiste à analyser un sujet, construire une réflexion organisée et défendre des idées avec des arguments et des exemples.",
-example:"Une introduction présente le sujet, pose la problématique et annonce le raisonnement."
+ id:9,level:"CM1",subject:"Mathématiques",
+ title:"Les fractions simples",
+ objective:"Découvrir le sens d'une fraction.",
+ content:"Une fraction représente une ou plusieurs parts d'un tout partagé en parts égales.",
+ example:"1/2 signifie une part sur deux parts égales.",
+ exercise:"Dans 1/4, quel est le dénominateur ?",
+ choices:["1","4","5"],correct:1,
+ explanation:"Le dénominateur est 4."
+},
+{
+ id:10,level:"CM1",subject:"Sciences et technologie",
+ title:"Les besoins des plantes",
+ objective:"Connaître les besoins essentiels d'une plante.",
+ content:"Pour se développer, une plante a notamment besoin d'eau, de lumière, d'air et de sels minéraux.",
+ example:"Une plante privée d'eau pendant longtemps peut se faner.",
+ exercise:"Quel élément est nécessaire à la croissance d'une plante ?",
+ choices:["L'eau","Le plastique","Le sable uniquement"],correct:0,
+ explanation:"L'eau est indispensable à la vie des plantes."
+},
+{
+ id:11,level:"CM2",subject:"Mathématiques",
+ title:"Les nombres décimaux",
+ objective:"Lire et comprendre les nombres décimaux.",
+ content:"Un nombre décimal possède une partie entière et une partie décimale, séparées par une virgule.",
+ example:"Dans 12,5, la partie entière est 12 et la partie décimale est 5 dixièmes.",
+ exercise:"Quel nombre est égal à douze unités et cinq dixièmes ?",
+ choices:["12,05","12,5","125"],correct:1,
+ explanation:"12,5 représente douze unités et cinq dixièmes."
+},
+{
+ id:12,level:"CM2",subject:"Français",
+ title:"Le passé composé",
+ objective:"Découvrir le passé composé.",
+ content:"Le passé composé est un temps qui permet de parler d'une action passée. Il se forme généralement avec avoir ou être et un participe passé.",
+ example:"Exemple : Awa a mangé. Le verbe est formé de « a » et « mangé ».",
+ exercise:"Quelle phrase est au passé composé ?",
+ choices:["Il mange.","Il mangera.","Il a mangé."],correct:2,
+ explanation:"Il a mangé est au passé composé."
+},
+{
+ id:13,level:"CE1",subject:"Éveil au milieu",
+ title:"Les parties du corps humain",
+ objective:"Reconnaître quelques parties du corps.",
+ content:"Le corps humain comprend notamment la tête, le tronc, les bras et les jambes.",
+ example:"Les yeux servent à voir et les oreilles servent à entendre.",
+ exercise:"Quel organe permet d'entendre ?",
+ choices:["Les oreilles","Les yeux","Les mains"],correct:0,
+ explanation:"Les oreilles permettent d'entendre."
+},
+{
+ id:14,level:"CE2",subject:"Éducation civique et morale",
+ title:"Le respect des autres",
+ objective:"Comprendre l'importance du respect.",
+ content:"Respecter les autres, c'est écouter, être poli, accepter les différences et éviter les insultes.",
+ example:"Dire bonjour et attendre son tour sont des comportements respectueux.",
+ exercise:"Quel comportement est respectueux ?",
+ choices:["Insulter un camarade","Écouter les autres","Se moquer d'un élève"],correct:1,
+ explanation:"Écouter les autres est une marque de respect."
+},
+{
+ id:15,level:"CM2",subject:"Éveil au milieu",
+ title:"Protéger l'environnement",
+ objective:"Adopter des gestes pour protéger la nature.",
+ content:"L'environnement comprend les êtres vivants et les éléments qui nous entourent. Il faut éviter de jeter les déchets dans la nature.",
+ example:"On peut utiliser une poubelle et garder son quartier propre.",
+ exercise:"Quel geste protège l'environnement ?",
+ choices:["Jeter les déchets dans la rue","Brûler les déchets partout","Utiliser une poubelle"],correct:2,
+ explanation:"Utiliser une poubelle aide à garder l'environnement propre."
 }
 ];
 
-function showCourses(){
-const level=document.getElementById("level").value;
-const subject=document.getElementById("subject").value;
-const search=document.getElementById("search").value.toLowerCase();
-const results=document.getElementById("courseResults");
-let found=lessons.filter(l=>
-(!level||l.level===level)&&
-(!subject||l.subject===subject)&&
-(l.title.toLowerCase().includes(search)||l.content.toLowerCase().includes(search))
-);
-if(!level){
-results.innerHTML='<p class="small">Choisis un niveau pour afficher les cours disponibles.</p>';
-return;
-}
-if(!found.length){
-results.innerHTML="<p>Aucun cours détaillé n'est encore disponible pour cette sélection. Les contenus seront ajoutés progressivement.</p>";
-return;
-}
-results.innerHTML=found.map((l,i)=>`
-<div class="lesson">
-<strong>${l.subject} – ${l.level}</strong>
-<h3>${l.title}</h3>
-<p>${l.content}</p>
-<button class="btn2" onclick="openLesson(${lessons.indexOf(l)})">Ouvrir la leçon</button>
-</div>`).join("");
-}
-
-function openLesson(i){
-const l=lessons[i];
-document.getElementById("lessonTitle").textContent=l.title+" – "+l.level;
-document.getElementById("lessonContent").innerHTML=
-'<div class="lesson"><h3>Explication</h3><p>'+l.content+'</p><h3>Exemple</h3><p>'+l.example+'</p><h3>À retenir</h3><p>Lis attentivement la leçon et entraîne-toi avec des exercices.</p></div>';
-document.getElementById("lessonArea").classList.remove("hidden");
-go("lessonArea");
-}
-
-function searchVideos(){
-const s=document.getElementById("videoSubject").value;
-const l=document.getElementById("videoLevel").value;
-const query=encodeURIComponent(s+" cours expliqué "+l+" programme Côte d'Ivoire");
-document.getElementById("videoResult").innerHTML=
-'<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+query+'">▶ Voir les vidéos sur YouTube</a>';
-}
-
-const questions=[
-{q:"Combien font 12 × 8 ?",a:["86","96","108"],c:1},
-{q:"Quelle est la capitale politique de la Côte d'Ivoire ?",a:["Abidjan","Yamoussoukro","Bouaké"],c:1},
-{q:"Combien de côtés possède un hexagone ?",a:["5","6","8"],c:1},
-{q:"Quelle planète est surnommée la planète rouge ?",a:["Mars","Vénus","Jupiter"],c:0},
-{q:"Quelle est la langue officielle de la Côte d'Ivoire ?",a:["Anglais","Français","Espagnol"],c:1},
-{q:"Combien font 100 divisé par 4 ?",a:["20","25","40"],c:1}
+const quizQuestions = [
+ {q:"Combien font 7 + 5 ?",a:["10","12","13"],c:1},
+ {q:"Quelle est la capitale de la Côte d'Ivoire ?",a:["Abidjan","Yamoussoukro","Bouaké"],c:1},
+ {q:"Combien de jours compte une semaine ?",a:["5","6","7"],c:2},
+ {q:"Quelle partie du corps permet de voir ?",a:["Les yeux","Les oreilles","Les pieds"],c:0},
+ {q:"Quel est le contraire de grand ?",a:["Long","Petit","Lourd"],c:1},
+ {q:"Combien font 4 × 3 ?",a:["7","12","16"],c:1},
+ {q:"Quelle est la première lettre de l'alphabet ?",a:["B","A","C"],c:1},
+ {q:"Quel animal donne du lait ?",a:["La vache","Le lion","Le serpent"],c:0}
 ];
 
-let qi=0,score=0,time=20,clock=null,answered=false;
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(page);
+ if(target) target.classList.add("active");
 
-function startQuiz(){
-qi=0;score=0;
-document.getElementById("start").classList.add("hidden");
-document.getElementById("next").classList.add("hidden");
-showQuestion();
-}
-
-function showQuestion(){
-clearInterval(clock);
-time=20;answered=false;
-document.getElementById("progress").textContent="Question "+(qi+1)+" / "+questions.length;
-document.getElementById("question").textContent=questions[qi].q;
-document.getElementById("feedback").textContent="";
-document.getElementById("next").classList.add("hidden");
-document.getElementById("timer").textContent="⏱️ 20 secondes";
-document.getElementById("answers").innerHTML=questions[qi].a.map((a,i)=>
-'<button onclick="answer('+i+')">'+a+'</button>').join("");
-clock=setInterval(()=>{
-time--;
-document.getElementById("timer").textContent="⏱️ "+time+" secondes";
-if(time<=0)finishQuestion(false);
-},1000);
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function answer(i){
-if(answered)return;
-if(i===questions[qi].c){
-score++;
-finishQuestion(true);
-}else finishQuestion(false);
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+function fillSelect(id,items){
+ const select=document.getElementById(id);
+ select.innerHTML=items.map(item=>`<option value="${item}">${item}</option>`).join("");
 }
 
-function finishQuestion(correct){
-if(answered)return;
-answered=true;
-clearInterval(clock);
-document.getElementById("feedback").textContent=
-correct?"Bonne réponse !":"La bonne réponse était : "+questions[qi].a[questions[qi].c];
-document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
-document.getElementById("next").textContent=
-qi===questions.length-1?"Voir mon résultat":"Question suivante";
-document.getElementById("next").classList.remove("hidden");
+fillSelect("classSelect",classes);
+fillSelect("videoClass",classes);
+fillSelect("quizClass",classes);
+fillSelect("subjectSelect",subjects);
+fillSelect("videoSubject",subjects);
+
+function renderClassCards(){
+ document.getElementById("classCards").innerHTML=classes.map(level=>`
+  <div class="card">
+   <div class="icon">🎓</div>
+   <h3>${level}</h3>
+   <p>Découvre les cours et exercices de cette classe.</p>
+   <button class="secondary" onclick="chooseClass('${level}')">Voir les cours</button>
+  </div>
+ `).join("");
 }
 
-function nextQuestion(){
-qi++;
-if(qi>=questions.length){
-document.getElementById("question").textContent="Quiz terminé !";
-document.getElementById("answers").innerHTML="";
-document.getElementById("progress").textContent="Résultat final";
-document.getElementById("feedback").textContent="Ton score : "+score+" / "+questions.length;
-document.getElementById("timer").textContent="";
-document.getElementById("next").classList.add("hidden");
-document.getElementById("start").textContent="Recommencer";
-document.getElementById("start").classList.remove("hidden");
-return;
+function chooseClass(level){
+ document.getElementById("classSelect").value=level;
+ showPage("academy");
+ renderLessons();
 }
-showQuestion();
+
+function renderLessons(){
+ const level=document.getElementById("classSelect").value;
+ const subject=document.getElementById("subjectSelect").value;
+
+ const found=lessons.filter(l=>l.level===level && l.subject===subject);
+ const list=document.getElementById("lessonList");
+ document.getElementById("lessonContent").classList.add("hidden");
+
+ if(found.length===0){
+  list.innerHTML=`
+   <div class="card">
+    <h3>Contenu en préparation</h3>
+    <p>Les leçons de ${subject} pour ${level} seront ajoutées progressivement.</p>
+   </div>`;
+  return;
+ }
+
+ list.innerHTML=found.map(l=>`
+  <div class="card lesson-card">
+   <span class="tag">${l.level} · ${l.subject}</span>
+   <h3>${l.title}</h3>
+   <p>${l.objective}</p>
+   <button class="primary" onclick="openLesson(${l.id})">Ouvrir la leçon</button>
+  </div>
+ `).join("");
 }
-</script>
-</body>
-  </html>
-  
+
+document.getElementById("classSelect").addEventListener("change",renderLessons);
+document.getElementById("subjectSelect").addEventListener("change",renderLessons);
+
+function openLesson(id){
+ const lesson=lessons.find(l=>l.id===id);
+ if(!lesson)return;
+
+ const box=document.getElementById("lessonContent");
+ box.classList.remove("hidden");
+ box.innerHTML=`
+  <span class="tag">${lesson.level} · ${lesson.subject}</span>
+  <h2>${lesson.title}</h2>
+  <h3>🎯 Objectif</h3>
+  <p>${lesson.objective}</p>
+  <h3>📖 Le cours</h3>
+  <p>${lesson.content}</p>
+  <div class="example"><strong>Exemple :</strong><br>${lesson.example}</div>
+
+  <div class="exercise">
+   <h3>✍️ À toi de jouer !</h3>
+   <p>${lesson.exercise}</p>
+   <div id="exerciseChoices">
+    ${lesson.choices.map((choice,index)=>`
+     <button class="answer" onclick="checkExercise(${lesson.id},${index})">${choice}</button>
+    `).join("")}
+   </div>
+   <p id="exerciseFeedback" class="feedback"></p>
+  </div>
+ `;
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function checkExercise(id,index){
+ const lesson=lessons.find(l=>l.id===id);
+ const feedback=document.getElementById("exerciseFeedback");
+ const buttons=document.querySelectorAll("#exerciseChoices button");
+
+ buttons.forEach(b=>b.disabled=true);
+
+ if(index===lesson.correct){
+  feedback.className="feedback good";
+  feedback.textContent="Bonne réponse ! "+lesson.explanation;
+ }else{
+  feedback.className="feedback bad";
+ 
