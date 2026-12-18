@@ -3,34 +3,42 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102c65">
-<title>LearnAfrica CI - Apprendre et réussir</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b62">
+<meta name="description" content="LearnAfrica CI, plateforme éducative pour apprendre du primaire à la Terminale.">
+<title>LearnAfrica CI - Éducation pour tous</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#18233b}
-header{background:#102c65;color:white;padding:22px 16px}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0;color:#d5e4ff}
-nav{display:flex;gap:9px;overflow-x:auto;padding:12px;background:white;position:sticky;top:0;z-index:2}
-nav button{white-space:nowrap;border:0;background:#eaf0ff;padding:11px 14px;border-radius:9px;color:#102c65;font-weight:bold}
-main{padding:16px;max-width:850px;margin:auto}
-.hero{background:linear-gradient(120deg,#102c65,#2866ca);color:white;padding:24px;border-radius:16px;margin:12px 0 20px}
-.hero h2{font-size:25px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#1c2940}
+header{background:#102b62;color:white;padding:22px 17px}
+header h1{margin:0;font-size:26px}
+header p{color:#d5e2ff}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button,select,input{font:inherit}
+nav button{white-space:nowrap;border:0;padding:11px 14px;border-radius:9px;background:#edf2ff;color:#102b62;font-weight:bold}
+main{max-width:950px;margin:auto;padding:16px}
+.hero{padding:26px 20px;background:linear-gradient(120deg,#102b62,#2670d8);color:white;border-radius:17px}
+.hero h2{font-size:28px}
 .hero p{line-height:1.6}
-h2{color:#102c65}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
-.card{background:white;border-radius:13px;padding:16px;box-shadow:0 2px 9px #172b4d12}
-.card h3{margin-top:5px;color:#173c7c}
-.card p{font-size:14px;line-height:1.5}
-button.action{background:#1761ce;color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
-section{margin-bottom:28px;scroll-margin-top:70px}
-input,select{padding:12px;width:100%;border:1px solid #ccd5e5;border-radius:9px;margin:7px 0}
-.video{background:#102c65;color:white;padding:18px;border-radius:12px}
-.video a{color:#bcd8ff}
-#question{font-size:18px;font-weight:bold}
-.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:#edf2fc;border:1px solid #d5dfef;border-radius:9px}
-footer{text-align:center;padding:25px;background:#102c65;color:white}
+.btn{border:0;background:#1764d1;color:white;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+.btn2{border:0;background:#e7efff;color:#16468f;padding:11px 14px;border-radius:9px;cursor:pointer}
+section{margin:26px 0;scroll-margin-top:80px}
+h2{color:#102b62}
+h3{color:#16468f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;padding:16px;border-radius:13px;box-shadow:0 3px 12px #162b5010}
+.card p{line-height:1.5;font-size:14px}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{width:100%;padding:13px;border:1px solid #cad5e7;border-radius:9px;background:white}
+.lesson{background:white;border-radius:12px;padding:16px;margin:12px 0;border-left:4px solid #2670d8}
+.lesson p{line-height:1.65}
+.hidden{display:none!important}
+.video{background:#102b62;color:white;border-radius:13px;padding:20px}
+.video a{color:#c7e1ff}
+#answers button{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid #d3dced;background:#edf2ff;border-radius:9px}
+#answers button:disabled{opacity:.7}
+footer{text-align:center;padding:25px;background:#102b62;color:white;margin-top:30px}
+.small{font-size:13px;color:#68768e}
 </style>
 </head>
 <body>
@@ -42,74 +50,132 @@ footer{text-align:center;padding:25px;background:#102c65;color:white}
 
 <nav>
 <button onclick="go('accueil')">Accueil</button>
-<button onclick="go('cours')">Cours</button>
+<button onclick="go('academie')">Académie</button>
 <button onclick="go('videos')">Vidéothèque</button>
 <button onclick="go('quiz')">Quiz</button>
-<button onclick="go('examens')">Examens</button>
+<button onclick="go('apropos')">À propos</button>
 </nav>
 
 <main>
+
 <section id="accueil">
 <div class="hero">
 <h2>Bienvenue sur LearnAfrica CI !</h2>
-<p>La plateforme éducative qui accompagne les élèves africains vers la réussite.</p>
-<button class="action" onclick="go('cours')">Découvrir les cours</button>
+<p>La plateforme qui accompagne les élèves africains du primaire à la Terminale.</p>
+<button class="btn" onclick="go('academie')">Découvrir les cours</button>
 </div>
-<h2>Nos services</h2>
-<div class="cards">
-<div class="card">📖<h3>Cours</h3><p>Découvre différentes disciplines.</p></div>
-<div class="card">🎥<h3>Vidéos</h3><p>Apprends avec des explications vidéo.</p></div>
-<div class="card">🧠<h3>Quiz</h3><p>Teste tes connaissances.</p></div>
-<div class="card">🏆<h3>Examens</h3><p>Entraîne-toi pour progresser.</p></div>
+
+<h2>Notre académie</h2>
+<div class="grid">
+<div class="card">📘<h3>Primaire</h3><p>Du CP au CM2</p></div>
+<div class="card">📗<h3>Collège</h3><p>De la 6e à la 3e</p></div>
+<div class="card">📕<h3>Lycée</h3><p>De la Seconde à la Terminale</p></div>
+<div class="card">🎥<h3>Vidéothèque</h3><p>Apprendre en vidéo</p></div>
 </div>
 </section>
 
-<section id="cours">
-<h2>📖 Académie : les disciplines</h2>
-<div class="cards">
-<div class="card"><h3>Mathématiques</h3><p>Algèbre, géométrie et fonctions.</p></div>
-<div class="card"><h3>Physique-Chimie</h3><p>Mécanique, énergie et chimie.</p></div>
-<div class="card"><h3>SVT</h3><p>Biologie et sciences naturelles.</p></div>
-<div class="card"><h3>Français</h3><p>Grammaire, rédaction et littérature.</p></div>
-<div class="card"><h3>Anglais</h3><p>Vocabulaire et compréhension.</p></div>
-<div class="card"><h3>Histoire-Géo</h3><p>Histoire et géographie.</p></div>
+<section id="academie">
+<h2>📖 Académie éducative</h2>
+<p>Choisis ton niveau et ta discipline pour découvrir les cours.</p>
+
+<label for="level">Niveau scolaire</label>
+<select id="level" onchange="showCourses()">
+<option value="">Choisir un niveau</option>
+<optgroup label="Primaire">
+<option>CP</option><option>CE1</option><option>CE2</option>
+<option>CM1</option><option>CM2</option>
+</optgroup>
+<optgroup label="Collège">
+<option>6e</option><option>5e</option><option>4e</option><option>3e</option>
+</optgroup>
+<optgroup label="Lycée">
+<option>Seconde A</option><option>Seconde C</option>
+<option>Première A</option><option>Première C</option>
+<option>Première D</option>
+<option>Terminale A</option><option>Terminale C</option><option>Terminale D</option>
+</optgroup>
+</select>
+
+<label for="subject">Discipline</label>
+<select id="subject" onchange="showCourses()">
+<option value="">Toutes les disciplines</option>
+<option>Mathématiques</option>
+<option>Français</option>
+<option>Anglais</option>
+<option>Physique-Chimie</option>
+<option>SVT</option>
+<option>Histoire-Géographie</option>
+<option>Informatique</option>
+</select>
+
+<input id="search" placeholder="Rechercher une leçon..." oninput="showCourses()">
+
+<div id="courseResults">
+<p class="small">Choisis un niveau pour afficher les cours disponibles.</p>
 </div>
+</section>
+
+<section id="lessonArea" class="hidden">
+<h2 id="lessonTitle"></h2>
+<div id="lessonContent"></div>
+<button class="btn" onclick="go('quiz')">Faire un quiz</button>
 </section>
 
 <section id="videos">
 <h2>🎥 Vidéothèque éducative</h2>
-<p>Retrouve des vidéos pour mieux comprendre tes leçons.</p>
+<p>Retrouve des vidéos explicatives pour approfondir tes connaissances.</p>
 <div class="video">
-<h3>Nos vidéos éducatives</h3>
-<p>Des cours expliqués en images et en vidéos.</p>
-<p>Les vidéos seront ajoutées progressivement.</p>
-<a href="https://www.youtube.com/" target="_blank">Découvrir les vidéos sur YouTube</a>
+<h3>Apprendre avec des vidéos</h3>
+<p>Choisis une discipline pour rechercher des explications vidéo.</p>
+<label for="videoSubject">Discipline</label>
+<select id="videoSubject">
+<option>Mathématiques</option>
+<option>Français</option>
+<option>Anglais</option>
+<option>Physique-Chimie</option>
+<option>SVT</option>
+<option>Histoire-Géographie</option>
+</select>
+<label for="videoLevel">Niveau</label>
+<select id="videoLevel">
+<option>Primaire</option>
+<option>Collège</option>
+<option>Lycée</option>
+</select>
+<button class="btn" onclick="searchVideos()">Rechercher des vidéos</button>
+<p id="videoResult"></p>
 </div>
+<p class="small">Les résultats sont recherchés sur YouTube. Les vidéos restent hébergées par leurs propriétaires.</p>
 </section>
 
 <section id="quiz">
-<h2>🧠 Quiz de culture générale</h2>
+<h2>🧠 Quiz éducatifs</h2>
+<p>Teste tes connaissances avec un quiz chronométré.</p>
+<div class="card">
 <p id="progress">Question 1</p>
-<p id="question"></p>
+<h3 id="question">Prêt à jouer ?</h3>
 <div id="answers"></div>
 <p id="feedback"></p>
 <p id="timer">⏱️ 20 secondes</p>
-<button class="action" id="next" onclick="nextQuestion()" hidden>Question suivante</button>
-</section>
-
-<section id="examens">
-<h2>🏆 Espace examens blancs</h2>
-<p>Un espace pour préparer tes examens scolaires.</p>
-<div class="card">
-<h3>Préparation aux examens</h3>
-<p>Les séries d'exercices et examens corrigés seront ajoutés progressivement.</p>
+<button class="btn" id="start" onclick="startQuiz()">Commencer le quiz</button>
+<button class="btn hidden" id="next" onclick="nextQuestion()">Question suivante</button>
 </div>
 </section>
+
+<section id="apropos">
+<h2>À propos de LearnAfrica CI</h2>
+<div class="card">
+<h3>Notre mission</h3>
+<p>Faciliter l'accès à l'éducation grâce aux outils numériques et aux ressources pédagogiques.</p>
+<p>Notre ambition est de proposer des ressources adaptées aux élèves africains.</p>
+</div>
+</section>
+
 </main>
 
 <footer>
 <h3>LearnAfrica CI</h3>
-<p>Une nouvelle façon d'apprendre en Afrique.</p>
+<p>Apprendre. Progresser. Réussir.</p>
 <p>© 2026 LearnAfrica CI</p>
 </footer>
 
@@ -118,81 +184,168 @@ function go(id){
 document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-const questions=[
-{q:"Quelle est la capitale de la Côte d'Ivoire ?",a:["Abidjan","Yamoussoukro","Bouaké"],c:1},
-{q:"Combien font 12 × 8 ?",a:["86","96","108"],c:1},
-{q:"Quelle planète est surnommée la planète rouge ?",a:["Mars","Vénus","Jupiter"],c:0},
-{q:"Quelle est la langue officielle de la Côte d'Ivoire ?",a:["Anglais","Français","Espagnol"],c:1},
-{q:"Combien de côtés possède un hexagone ?",a:["5","6","8"],c:1},
-{q:"Quel organe permet de pomper le sang ?",a:["Poumon","Cerveau","Cœur"],c:2}
+const lessons=[
+{
+level:"CE2",subject:"Mathématiques",title:"Les additions",
+content:"L'addition permet de réunir plusieurs quantités. Exemple : 12 + 8 = 20. On additionne les unités puis les dizaines.",
+example:"15 + 23 = 38."
+},
+{
+level:"CM2",subject:"Français",title:"Le sujet et le verbe",
+content:"Le sujet indique qui fait l'action. Le verbe exprime l'action ou l'état. Exemple : Le garçon joue. Le sujet est le garçon et le verbe est joue.",
+example:"Dans « Les enfants chantent », le sujet est les enfants."
+},
+{
+level:"6e",subject:"Mathématiques",title:"Les nombres décimaux",
+content:"Un nombre décimal possède une partie entière et une partie décimale séparées par une virgule.",
+example:"Dans 12,45, 12 est la partie entière et 45 représente les centièmes."
+},
+{
+level:"3e",subject:"Mathématiques",title:"Les équations du premier degré",
+content:"Une équation est une égalité qui contient une inconnue. Pour résoudre une équation, on cherche la valeur de cette inconnue.",
+example:"x + 5 = 12. Donc x = 12 - 5 = 7."
+},
+{
+level:"Seconde C",subject:"Mathématiques",title:"Les fonctions",
+content:"Une fonction associe à un nombre x un unique nombre appelé image. On note souvent f(x) l'image de x.",
+example:"Si f(x) = 2x + 3, alors f(4) = 2 × 4 + 3 = 11."
+},
+{
+level:"Première C",subject:"Mathématiques",title:"Le tableau de signes",
+content:"Le tableau de signes permet d'étudier le signe d'une expression selon les valeurs de x.",
+example:"Pour x + 3, l'expression est négative si x < -3, nulle si x = -3 et positive si x > -3."
+},
+{
+level:"Première D",subject:"Physique-Chimie",title:"L'énergie potentielle de pesanteur",
+content:"Près de la surface terrestre, l'énergie potentielle de pesanteur dépend de la masse, de l'intensité de la pesanteur et de la hauteur choisie.",
+example:"La formule est Epp = m × g × h, avec une référence de hauteur à préciser."
+},
+{
+level:"Terminale C",subject:"Mathématiques",title:"Les limites",
+content:"La limite permet d'étudier le comportement d'une fonction lorsque sa variable se rapproche d'une valeur ou devient très grande.",
+example:"La fonction f(x) = 1/x tend vers 0 lorsque x tend vers +∞."
+},
+{
+level:"Terminale A",subject:"Français",title:"La dissertation",
+content:"La dissertation consiste à analyser un sujet, construire une réflexion organisée et défendre des idées avec des arguments et des exemples.",
+example:"Une introduction présente le sujet, pose la problématique et annonce le raisonnement."
+}
 ];
 
-let index=0,score=0,time=20,clock=null,answered=false;
+function showCourses(){
+const level=document.getElementById("level").value;
+const subject=document.getElementById("subject").value;
+const search=document.getElementById("search").value.toLowerCase();
+const results=document.getElementById("courseResults");
+let found=lessons.filter(l=>
+(!level||l.level===level)&&
+(!subject||l.subject===subject)&&
+(l.title.toLowerCase().includes(search)||l.content.toLowerCase().includes(search))
+);
+if(!level){
+results.innerHTML='<p class="small">Choisis un niveau pour afficher les cours disponibles.</p>';
+return;
+}
+if(!found.length){
+results.innerHTML="<p>Aucun cours détaillé n'est encore disponible pour cette sélection. Les contenus seront ajoutés progressivement.</p>";
+return;
+}
+results.innerHTML=found.map((l,i)=>`
+<div class="lesson">
+<strong>${l.subject} – ${l.level}</strong>
+<h3>${l.title}</h3>
+<p>${l.content}</p>
+<button class="btn2" onclick="openLesson(${lessons.indexOf(l)})">Ouvrir la leçon</button>
+</div>`).join("");
+}
+
+function openLesson(i){
+const l=lessons[i];
+document.getElementById("lessonTitle").textContent=l.title+" – "+l.level;
+document.getElementById("lessonContent").innerHTML=
+'<div class="lesson"><h3>Explication</h3><p>'+l.content+'</p><h3>Exemple</h3><p>'+l.example+'</p><h3>À retenir</h3><p>Lis attentivement la leçon et entraîne-toi avec des exercices.</p></div>';
+document.getElementById("lessonArea").classList.remove("hidden");
+go("lessonArea");
+}
+
+function searchVideos(){
+const s=document.getElementById("videoSubject").value;
+const l=document.getElementById("videoLevel").value;
+const query=encodeURIComponent(s+" cours expliqué "+l programme Côte d'Ivoire");
+document.getElementById("videoResult").innerHTML=
+'<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+query+'">▶ Voir les vidéos sur YouTube</a>';
+}
+
+const questions=[
+{q:"Combien font 12 × 8 ?",a:["86","96","108"],c:1},
+{q:"Quelle est la capitale politique de la Côte d'Ivoire ?",a:["Abidjan","Yamoussoukro","Bouaké"],c:1},
+{q:"Combien de côtés possède un hexagone ?",a:["5","6","8"],c:1},
+{q:"Quelle planète est surnommée la planète rouge ?",a:["Mars","Vénus","Jupiter"],c:0},
+{q:"Quelle est la langue officielle de la Côte d'Ivoire ?",a:["Anglais","Français","Espagnol"],c:1},
+{q:"Combien font 100 divisé par 4 ?",a:["20","25","40"],c:1}
+];
+
+let qi=0,score=0,time=20,clock=null,answered=false;
+
+function startQuiz(){
+qi=0;score=0;
+document.getElementById("start").classList.add("hidden");
+document.getElementById("next").classList.add("hidden");
+showQuestion();
+}
 
 function showQuestion(){
 clearInterval(clock);
-time=20;
-answered=false;
-document.getElementById("timer").textContent="⏱️ 20 secondes";
+time=20;answered=false;
+document.getElementById("progress").textContent="Question "+(qi+1)+" / "+questions.length;
+document.getElementById("question").textContent=questions[qi].q;
 document.getElementById("feedback").textContent="";
-document.getElementById("next").hidden=true;
-document.getElementById("progress").textContent="Question "+(index+1)+" / "+questions.length;
-document.getElementById("question").textContent=questions[index].q;
-let html="";
-questions[index].a.forEach((a,i)=>{
-html+='<button class="option" onclick="answer('+i+')">'+a+'</button>';
-});
-document.getElementById("answers").innerHTML=html;
+document.getElementById("next").classList.add("hidden");
+document.getElementById("timer").textContent="⏱️ 20 secondes";
+document.getElementById("answers").innerHTML=questions[qi].a.map((a,i)=>
+'<button onclick="answer('+i+')">'+a+'</button>').join("");
 clock=setInterval(()=>{
 time--;
 document.getElementById("timer").textContent="⏱️ "+time+" secondes";
-if(time<=0){
-clearInterval(clock);
-finishQuestion(false);
-}
+if(time<=0)finishQuestion(false);
 },1000);
 }
 
 function answer(i){
 if(answered)return;
-if(i===questions[index].c){
+if(i===questions[qi].c){
 score++;
 finishQuestion(true);
-}else{
-finishQuestion(false);
-}
+}else finishQuestion(false);
 }
 
 function finishQuestion(correct){
 if(answered)return;
 answered=true;
 clearInterval(clock);
-document.getElementById("feedback").textContent=correct?"Bonne réponse !":"La bonne réponse était : "+questions[index].a[questions[index].c];
-document.getElementById("answers").querySelectorAll("button").forEach(b=>b.disabled=true);
-document.getElementById("next").hidden=false;
-document.getElementById("next").textContent=index===questions.length-1?"Voir mon résultat":"Question suivante";
+document.getElementById("feedback").textContent=
+correct?"Bonne réponse !":"La bonne réponse était : "+questions[qi].a[questions[qi].c];
+document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+document.getElementById("next").textContent=
+qi===questions.length-1?"Voir mon résultat":"Question suivante";
+document.getElementById("next").classList.remove("hidden");
 }
 
 function nextQuestion(){
-index++;
-if(index>=questions.length){
-document.getElementById("question").textContent="Quiz terminé ! Score : "+score+" / "+questions.length;
+qi++;
+if(qi>=questions.length){
+document.getElementById("question").textContent="Quiz terminé !";
 document.getElementById("answers").innerHTML="";
-document.getElementById("feedback").textContent="Merci d'avoir joué sur LearnAfrica CI.";
-document.getElementById("timer").textContent="";
 document.getElementById("progress").textContent="Résultat final";
-document.getElementById("next").textContent="Recommencer";
-document.getElementById("next").onclick=()=>{
-index=0;score=0;
-document.getElementById("next").onclick=nextQuestion;
-showQuestion();
-};
+document.getElementById("feedback").textContent="Ton score : "+score+" / "+questions.length;
+document.getElementById("timer").textContent="";
+document.getElementById("next").classList.add("hidden");
+document.getElementById("start").textContent="Recommencer";
+document.getElementById("start").classList.remove("hidden");
 return;
 }
 showQuestion();
 }
-
-showQuestion();
 </script>
 </body>
   </html>
